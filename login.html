@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Neelkanth Vidyapeeth CMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-page="login" class="login-bg">
+<form id="lf" class="login-card">
+  <div class="logo big"><span>NV</span> Neelkanth Vidyapeeth</div>
+  <h2>College Management System</h2>
+  <p class="muted">Sign in to continue</p>
+  <label>Email<input id="em" type="email" value="admin@neelkanth.demo" required></label>
+  <label>Password<div class="pw"><input id="pw" type="password" value="admin123" required><i class="fa fa-eye" id="eye"></i></div></label>
+  <label class="chk"><input type="checkbox" id="rm"> Remember me</label>
+  <p id="err" class="err"></p>
+  <button class="btn full">Login</button>
+  <p class="note"><i class="fa fa-triangle-exclamation"></i> Demo login only (admin@neelkanth.demo / admin123). This is <b>not</b> production authentication.</p>
+</form>
+<script>
+if(localStorage.getItem('nv_auth')||sessionStorage.getItem('nv_auth'))location.href='index.html';
+document.getElementById('eye').onclick=()=>{const p=document.getElementById('pw');p.type=p.type==='password'?'text':'password'};
+document.getElementById('lf').onsubmit=e=>{e.preventDefault();
+ if(em.value==='admin@neelkanth.demo'&&pw.value==='admin123'){(rm.checked?localStorage:sessionStorage).setItem('nv_auth','1');location.href='index.html'}
+ else err.textContent='Invalid credentials (use the demo account shown below).'};
+</script></body></html>
